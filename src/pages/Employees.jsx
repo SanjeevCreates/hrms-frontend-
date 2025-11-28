@@ -12,7 +12,7 @@ export default function Employees() {
       const res = await API.get("/employees");
       setEmployees(res.data.employees);
     } catch (err) {
-      console.error("Failed to fetch employees");
+      console.error("Failed to fetch employees",err);
     }
   };
 
@@ -44,7 +44,7 @@ export default function Employees() {
       setShowForm(false);
       setEditingEmployee(null);
     } catch (err) {
-      alert("Failed to save employee");
+      alert("Failed to save employee",err);
     }
   };
 

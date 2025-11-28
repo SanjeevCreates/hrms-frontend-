@@ -1,9 +1,11 @@
 import axios from "axios";
 
+// Dynamically choose backend URL
 const API = axios.create({
-  baseURL: "https://hrms-backkend.onrender.com",
+  baseURL: import.meta.env.VITE_API_URL || "http://localhost:4000/api",
 });
 
+// Attach token on every request
 API.interceptors.request.use((config) => {
   const token = localStorage.getItem("token");
   if (token) config.headers.Authorization = `Bearer ${token}`;

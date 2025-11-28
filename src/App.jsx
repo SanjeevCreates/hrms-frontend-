@@ -1,4 +1,4 @@
-import { Routes, Route, Navigate, useLocation } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import Login from "./pages/Login";
 import RegisterOrg from "./pages/RegisterOrg";
@@ -8,7 +8,7 @@ import Header from "./components/Header";
 
 function App() {
   const [token, setToken] = useState(localStorage.getItem("token"));
-  const location = useLocation();
+  //const location = useLocation();
 
   // 🔥 Listen for token updates from Login.jsx
   useEffect(() => {
